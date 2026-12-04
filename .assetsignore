@@ -11,3 +11,8 @@ vercel.json
 .gitignore
 package.json
 package-lock.json
+worker/
+wrangler.jsonc
+.git/
+.wrangler/
+.DS_Store

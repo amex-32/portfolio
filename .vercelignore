@@ -4,3 +4,5 @@ src/
 .github/
 .idea/
 README.md
+worker/
+wrangler.jsonc

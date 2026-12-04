@@ -24,6 +24,7 @@ python3 -m http.server   # puis http://localhost:8000
 - `tools/images.py` : génère `og.png` (aperçu des liens partagés), `favicon.ico` et `apple-touch-icon.png` (Pillow) ; `favicon.svg` est écrit à la main
 - `vercel.json` : en-têtes de sécurité (CSP, anti-clickjacking…) ; `.vercelignore` : les fichiers de travail (`tools/`, `src/`…) ne sont pas déployés
 - `_headers` et `.assetsignore` : les mêmes réglages pour Cloudflare (qui ignore `vercel.json`) ; `node tools/test.js` vérifie que `_headers` suit `vercel.json`
+- `wrangler.jsonc` + `worker/index.js` : sur Cloudflare, le Worker sert le site et relaie `/api/*` vers les fonctions Vercel (la base et ses variables restent sur Vercel)
 - `js/player.js` : lecteur de musique en haut à droite, qui garde le morceau et la position d'une page à l'autre ; morceaux dans `audio/`, liste dans `TRACKS` (`tools/content.py`). Ils sont masterisés à -14 LUFS (ffmpeg : passe-haut 30 Hz, compression 2:1, loudnorm, limiteur -1,5 dB, MP3 192 kbps).
 - `js/gallery.js` : galerie (`galerie.html`, vues éparpillée, grille, albums) ; images dans `img/gallery/` (`<slug>.webp` jusqu'à 1800 px et `<slug>-thumb.webp` à 640 px), liste dans `GALLERY` (`tools/content.py`)
 
