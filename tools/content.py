@@ -61,7 +61,7 @@ UI = {
         "list_title": "Mes <em>projets</em>",
         "list_lead": "Tout ce que j'ai construit pendant ma formation. Filtre par type pour t'y retrouver.",
         "all": "Tous",
-        "kinds": {"web": "Web", "api": "API"},
+        "kinds": {"web": "Web", "api": "API", "desktop": "Logiciel"},
         "detail_word": "DÉTAILS", "preview_h": "Aperçu",
         "description": "Description",
         "tech": "Technologies",
@@ -140,7 +140,7 @@ UI = {
         "list_title": "My <em>projects</em>",
         "list_lead": "Everything I built during my studies. Filter by type to find your way around.",
         "all": "All",
-        "kinds": {"web": "Web", "api": "API"},
+        "kinds": {"web": "Web", "api": "API", "desktop": "Desktop"},
         "detail_word": "DETAILS", "preview_h": "Preview",
         "description": "Description",
         "tech": "Technologies",
@@ -190,6 +190,24 @@ UI = {
 }
 
 PROJECTS = [
+    {
+        "slug": "sonar", "hue": 190, "glyph": "OS", "kind": "desktop", "lang": "Python", "code": "https://github.com/amex-32/sonar",
+        "tech": ["Python 3.12", "Tkinter", "SQLite", "Ollama", "ReportLab"],
+        "fr": {
+            "title": "Sonar",
+            "short": "Lanceur OSINT de bureau : investigations, graphe d'entités, rapports et IA locale facultative, avec des données qui restent sur l'ordinateur.",
+            "long": ["Application de bureau en Python (Tkinter) qui rassemble des outils OSINT open source : on choisit un outil, on saisit seulement la cible (e-mail, pseudo, numéro, domaine), Sonar construit la commande, l'exécute et range les résultats dans une investigation enregistrée en local (SQLite).",
+                     "Autour du lanceur : un graphe d'entités qui distingue faits vérifiés, correspondances possibles et hypothèses, des rapports PDF, HTML, JSON ou CSV, un enrichissement passif (DNS, RDAP, crt.sh, Wayback) et un assistant IA facultatif, local avec Ollama ou par API, désactivé par défaut. Tout envoi vers un service externe est montré et confirmé avant."],
+            "features": ["Lanceur d'outils OSINT (e-mail, pseudo, téléphone, domaine, réseau, dark web via Tor)", "Investigations locales : notes, cadre d'autorisation, chronologie, résultats dédupliqués", "Graphe d'entités : faits, correspondances possibles et hypothèses toujours distingués", "Rapports PDF, HTML, JSON ou CSV en trois modèles", "Enrichissement passif lancé seulement après confirmation, sans scan", "IA locale (Ollama) ou API externe, facultative et désactivée par défaut", "Secrets masqués partout, commandes lancées sans shell, plugins approuvés par empreinte"],
+        },
+        "en": {
+            "title": "Sonar",
+            "short": "A desktop OSINT launcher: investigations, entity graph, reports and optional local AI, with data that stays on your computer.",
+            "long": ["A Python (Tkinter) desktop app that brings open-source OSINT tools together: pick a tool, type only the target (email, username, phone number, domain), and Sonar builds the command, runs it and files the results in an investigation stored locally (SQLite).",
+                     "Around the launcher: an entity graph that keeps verified facts, possible matches and hypotheses apart, PDF, HTML, JSON or CSV reports, passive enrichment (DNS, RDAP, crt.sh, Wayback) and an optional AI assistant, local with Ollama or through an API, off by default. Anything sent to an external service is shown and confirmed first."],
+            "features": ["OSINT tool launcher (email, username, phone, domain, network, dark web over Tor)", "Local investigations: notes, authorisation scope, timeline, deduplicated results", "Entity graph: facts, possible matches and hypotheses always kept apart", "PDF, HTML, JSON or CSV reports in three templates", "Passive enrichment run only after confirmation, no scanning", "Local AI (Ollama) or external API, optional and off by default", "Secrets masked everywhere, commands run without a shell, plugins approved by hash"],
+        },
+    },
     {
         "slug": "boutique-cyberpunk", "demo": "https://boutique-js.onrender.com", "hue": 320, "glyph": "JS", "kind": "web", "lang": "JavaScript", "code": "https://github.com/amex-32/boutique-js",
         "tech": ["JavaScript", "Node.js", "Express", "MySQL", "HTML/CSS"],
@@ -267,6 +285,16 @@ PROJECTS = [
 
 # Études de cas affichées sur chaque fiche projet : problème, ce que j'ai fait, difficulté technique, résultat
 CASES = {
+    "sonar": {
+        "fr": ["Mener une enquête OSINT sans jongler entre une dizaine d'outils en ligne de commande, ni envoyer ses données d'enquête sur un serveur.",
+               "Conception et développement de l'application : lanceur, base SQLite, graphe d'entités, rapports, enrichissement passif, IA locale, installateurs Windows, Linux et macOS, tests en intégration continue.",
+               "Garder des résultats fiables et sûrs : séparer faits, correspondances et hypothèses, masquer les clés API partout, lancer les outils sans shell et demander confirmation avant tout envoi externe.",
+               "Un lanceur de bureau multiplateforme, testé en local sous Windows et par la CI sous Linux et macOS, avec une documentation en français et en anglais."],
+        "en": ["Running an OSINT investigation without juggling a dozen command-line tools, or sending investigation data to a server.",
+               "Designed and built the app: launcher, SQLite database, entity graph, reports, passive enrichment, local AI, Windows, Linux and macOS installers, continuous integration tests.",
+               "Keeping results reliable and safe: separating facts, matches and hypotheses, masking API keys everywhere, running tools without a shell and asking before anything leaves the machine.",
+               "A cross-platform desktop launcher, tested locally on Windows and by CI on Linux and macOS, documented in French and English."],
+    },
     "boutique-cyberpunk": {
         "fr": ["Vendre des véhicules en ligne, avec plusieurs variantes de couleur, sans mélanger catalogue, commandes et comptes.",
                "Réalisation de l'API Node.js / Express, du schéma MySQL et du front en HTML et JavaScript.",
@@ -525,7 +553,7 @@ CV = {
 
 # ---------------------------------------------------------------- musique et galerie
 # Accueil, carrousel « À la une » : projets montrés (les autres restent sur la page Projets, et dans « À découvrir ») et œuvres du diaporama de la galerie
-HOME_PROJECTS = ("boutique-cyberpunk", "pixelworld")
+HOME_PROJECTS = ("sonar", "boutique-cyberpunk", "pixelworld")  # le premier passe juste après la présentation, avant la galerie
 HOME_GALLERY = ("clive-neon", "flame-radio", "knight")
 
 # Morceaux du lecteur : (fichier dans audio/ sans .mp3, titre)

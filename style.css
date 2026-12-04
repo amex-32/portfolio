@@ -537,6 +537,7 @@ html[data-motion="off"] .fadein:not(.show) { opacity: 1; }
 .lg span { color: var(--text2); font: 12px var(--mono); align-self: center; }
 
 /* ---------- Captures d'écran des projets ---------- */
+.poster[data-p="sonar"] { background: center top / cover url(img/sonar-1-800.webp); }
 .poster[data-p="boutique-cyberpunk"] { background: center top / cover url(img/boutique-cyberpunk-1-800.webp); }
 .poster[data-p="pokedex-interactive"] { background: center top / cover url(img/pokedex-interactive-1-800.webp); }
 .poster[data-p="forum-musical"] { background: center top / cover url(img/forum-musical-1-800.webp); }
@@ -773,6 +774,7 @@ html[data-motion="off"] .pl-now.roll span::after { content: none; }
 /* deuxième capture au survol d'une carte projet */
 .proj .poster::after { content: ''; position: absolute; inset: 0; visibility: hidden; background: center top / cover no-repeat; }
 .proj:hover .poster::after, .proj:focus-visible .poster::after { visibility: visible; }
+.proj:hover .poster[data-p="sonar"]::after, .proj:focus-visible .poster[data-p="sonar"]::after { background-image: url(img/sonar-3-800.webp); }
 .proj:hover .poster[data-p="boutique-cyberpunk"]::after, .proj:focus-visible .poster[data-p="boutique-cyberpunk"]::after { background-image: url(img/boutique-cyberpunk-2-800.webp); }
 .proj:hover .poster[data-p="pokedex-interactive"]::after, .proj:focus-visible .poster[data-p="pokedex-interactive"]::after { background-image: url(img/pokedex-interactive-2-800.webp); }
 .proj:hover .poster[data-p="forum-musical"]::after, .proj:focus-visible .poster[data-p="forum-musical"]::after { background-image: url(img/forum-musical-2-800.webp); }

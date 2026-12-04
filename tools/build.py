@@ -404,14 +404,14 @@ def build_home(lang):
         <div class="btn-row"><a class="btn btn-primary" href="{r("list")}">{t["cta_projects"]}</a><a class="btn" href="{r("contact")}">{t["cta_contact"]}</a></div>{avatar_box(lang, me)}</div>
       <div class="term hero-tty"><div class="term-bar"><span></span><span></span><span></span><em>amex@kali: ~</em></div><div class="tty-out" aria-live="polite"><pre>{lines}</pre></div><label class="tty-in"><span class="p">$</span><input type="text" placeholder="help" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal"></label></div>
     </div>'''
-    # carrousel : présentation, galerie, puis les projets choisis dans HOME_PROJECTS (les autres restent sur la page Projets)
-    shown = [p for p in PROJECTS if p["slug"] in HOME_PROJECTS]
-    slides = "".join(
+    # carrousel : présentation, projet en tête d'affiche (1er de HOME_PROJECTS), galerie, puis les autres projets choisis (le reste est sur la page Projets)
+    shown = sorted((p for p in PROJECTS if p["slug"] in HOME_PROJECTS), key=lambda p: HOME_PROJECTS.index(p["slug"]))
+    pslides = [
         f'''<div class="slide pj" aria-hidden="true">{poster(p)}<div class="inner">
       <span class="pill">{t["featured"]} · {t["kinds"][p["kind"]]}</span><h2>{p[lang]["title"]}</h2>
       <div class="tags">{"".join(f"<span>{x}</span>" for x in p["tech"][:3])}</div><p>{p[lang]["short"]}</p>
       <div class="btn-row"><a class="btn btn-primary" href="{r("detail", p["slug"])}">{ico("play", 16)} {t["see"]}</a><a class="btn" href="{p["code"]}" target="_blank" rel="noopener">{ico("code", 16)} {t["code"]}</a></div></div></div>'''
-        for p in shown)
+        for p in shown]
     work = {w["slug"]: w for w in GALLERY}
     gtiles = "".join(f'<img src="{rel(me, f"img/gallery/{s}-thumb.webp")}" {dims(f"img/gallery/{s}-thumb.webp")} alt="{esc(work[s][lang])}" loading="lazy" decoding="async">' for s in HOME_GALLERY)
     gtags = "".join(f"<span>{x}</span>" for x in t["series"].values())
@@ -419,7 +419,7 @@ def build_home(lang):
       <span class="pill">{t["featured"]} · {re.sub(r"<[^>]+>", "", t["gal_title"])}</span><h2>{t["gal_title"].replace("<em>", "").replace("</em>", "")}</h2>
       <div class="tags">{gtags}</div><p>{t["gal_lead"]}</p>
       <div class="btn-row"><a class="btn btn-primary" href="{r("gallery")}">{ico("play", 16)} {t["ext_gallery"]}</a></div></div></div>'''
-    slides = gallery_slide + slides
+    slides = pslides[0] + gallery_slide + "".join(pslides[1:])
     n_slides = len(shown) + 2
     dots = "".join(f'<button type="button" aria-label="{t["slide_n"].format(n=i + 1, total=n_slides)}"></button>' for i in range(n_slides))
     nav = (f'<div class="hero-nav"><button class="round" type="button" data-act="pause" aria-pressed="false" aria-label="{t["slide_pause"]}" data-pause="{t["slide_pause"]}" data-play="{t["slide_play"]}">{ico("pause", 16)}{ico("play", 16)}</button>'

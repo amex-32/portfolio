@@ -1,4 +1,25 @@
 {
+ "sonar": [
+  "docs/",
+  "  images/",
+  "  installation/",
+  "  architecture.md",
+  "launcher/",
+  "  osint_launcher.py",
+  "  dashboard.py",
+  "  graph.py",
+  "  enrich.py",
+  "  local_ai.py",
+  "  report_runner.py",
+  "  plugins.py",
+  "  …",
+  "plugins/",
+  "install.ps1",
+  "install.sh",
+  "requirements.txt",
+  "README.md",
+  "LICENSE"
+ ],
  "boutique-cyberpunk": [
   "backend/",
   "  api/",
