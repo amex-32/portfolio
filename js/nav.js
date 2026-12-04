@@ -31,7 +31,9 @@
       // transition entre pages : fondu, et la vignette d'un projet devient sa bannière (view-transition-name posé par le site)
       var calm = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off';
       if (document.startViewTransition && !calm) {
-        document.startViewTransition(swap).finished.catch(function () {});
+        // document.open() peut interrompre la transition : ready et finished sont alors rejetées, sans conséquence (swap a lieu quand même)
+        var vt = document.startViewTransition(swap);
+        vt.ready.catch(function () {}); vt.finished.catch(function () {});
         setTimeout(swap, 700); // fenêtre qui ne dessine pas (onglet en arrière-plan) : on ne reste pas bloqué
       } else swap();
     }).catch(function () { busy = false; bar.remove(); location.href = url; });
