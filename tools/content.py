@@ -15,7 +15,15 @@ LINKEDIN = "https://www.linkedin.com/in/alexandre-k-801438256/"
 GITHUB_USER = "amex-32"
 SITE_REPO = "https://github.com/amex-32/portfolio"
 SITE_URL = "https://alexandre-k.vercel.app"
-CTF_FLAGS = json.loads((ROOT / "tools/ctf.json").read_text())["flags"]
+# tools/ctf.json (flags en clair) reste hors git : le dépôt est public. Sans lui (CI), on relit les deux flags dont le build a besoin
+# là où le site les montre déjà : le 1 dans le code source de l'accueil, le 3 en base64 dans robots.txt.
+try:
+    CTF_FLAGS = json.loads((ROOT / "tools/ctf.json").read_text())["flags"]
+except FileNotFoundError:
+    import base64
+    _f1 = re.search(r"<!-- (FLAG\{\w+\}) : 1/6", (ROOT / "index.html").read_text()).group(1)
+    _f3 = base64.b64decode(re.search(r"presque : (\S+)", (ROOT / "robots.txt").read_text()).group(1)).decode()
+    CTF_FLAGS = [_f1, None, _f3, None, None, None]
 
 TREES = json.loads((ROOT / "src/trees.json").read_text())
 

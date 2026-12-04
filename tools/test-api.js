@@ -32,7 +32,7 @@ const { flagIndex, HASHES } = require('../api/ctf.js');
 const { flags } = require('./ctf.json');
 assert.strictEqual(HASHES.length, flags.length);
 flags.forEach((f, i) => assert.strictEqual(flagIndex(f), i, f));
-for (const bad of ['FLAG{nope}', 'flag{v13w_s0urc3_1s_y0ur_fr13nd}', flags[0] + ' ', '', null, 42, { a: 1 }, 'FLAG{' + 'a'.repeat(61) + '}']) assert.strictEqual(flagIndex(bad), -1, String(bad));
+for (const bad of ['FLAG{nope}', 'flag{v13w_259dwpovat6bapwsatr9o}', flags[0] + ' ', '', null, 42, { a: 1 }, 'FLAG{' + 'a'.repeat(61) + '}']) assert.strictEqual(flagIndex(bad), -1, String(bad));
 console.log('ctf : ok');
 
 // Suivi des écoutes : seul le mot de passe dont l'empreinte est dans OWNER_HASH est accepté.

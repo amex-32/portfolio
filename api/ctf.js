@@ -7,12 +7,12 @@ const { db, ensure, tooFast } = require('./_lib.js');
 
 // Empreintes SHA-256 des flags (tools/ctf.json, vérifié par tools/test.js) : le code serveur ne contient pas les flags eux-mêmes.
 const HASHES = [
-  'b15268ea87ce2214e2d2cecce9ccd6e71e54e1d5bf13444ac866438a656f6305',
-  'c5671714561ac187e24fa8a7acc0428c210db1f38a61fc29695c3d261b7e7394',
-  '5c77c0213b21e33c09e0a6531529c553f6b8f00c72d6bbccc37c84e5ac2c48ad',
-  '3ad342f577045fad64b087b49001cb0a8aa286917cf90752d8ea37d76a043cfb',
-  'ea6d89dc5568005eed6e926c51d2b754f541d4d9c6584cee69f9dfd95a69891e',
-  '3b0802725c9b1cfd982b0d39195b283f06ae64d525eb47bdfc56d554e4430150',
+  '14627e3cd1971be20fa9a39789ac43344f0268a196964c271677f5a160ffa88f',
+  '50bccf4b73594e149cf54fc0d6afe1fce4de6df77fb066df6bd6783874957b43',
+  '5d1939d1612c7ddc9722bd499b9989214872fa793eacd9c8239b30da599f2230',
+  'eb70f11adc8017224389e38eb97169852902f3bdb6410aab22ea07ad7504b769',
+  '18ec09cbc2ea31a186cfdbe28a38e8993b068c780a210a387ffa91b984819f34',
+  'dc25a35ce7a1684bf1e6e9ff517d2e545911a3498ddbd8f6ed008fc7566ed0ef',
 ];
 
 // Numéro du flag (0 à 5), -1 s'il est faux ou mal formé.

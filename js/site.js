@@ -191,12 +191,12 @@
   document.addEventListener('keydown', function (e) {
     var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     pos = k === seq[pos] ? pos + 1 : (k === seq[0] ? 1 : 0);
-    if (pos === seq.length) { pos = 0; matrix(); toast((document.documentElement.dataset.konami || 'Konami!') + ' ' + '}4b_nw0dnw0dpupu{GALF'.split('').reverse().join(''), 8000); }
+    if (pos === seq.length) { pos = 0; matrix(); toast((document.documentElement.dataset.konami || 'Konami!') + ' ' + '}7m_nw0dnw0dpupu{GALF'.split('').reverse().join(''), 8000); }
   });
 
   // ---------- mini-CTF : un flag pour qui ouvre la console ----------
   console.log('%c amex@portfolio ', 'background:#7cc4ff;color:#0d1726;font-weight:700;border-radius:4px',
-    root.lang === 'en' ? 'Curious? Good. This one does not read as is:' : 'Curieux ? Tant mieux. Celui-ci ne se lit pas tel quel :', 'SYNT{e0g13_1a_gu3_p0af0y3}');
+    root.lang === 'en' ? 'Curious? Good. This one does not read as is:' : 'Curieux ? Tant mieux. Celui-ci ne se lit pas tel quel :', 'SYNT{e0g13_q35jvvlm6gz76u}');
 
   // ---------- terminal : navigation au clavier et soumission des flags ----------
   var tty = $('.tty-bg'), openTty = function () {};
