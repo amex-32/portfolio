@@ -1,0 +1,13 @@
+# Fichiers de travail non servis par Cloudflare (équivalent de .vercelignore) : flags en clair, sources des fonctions, notes.
+tools/
+src/
+.github/
+.idea/
+api/
+node_modules/
+*.md
+vercel.json
+.vercelignore
+.gitignore
+package.json
+package-lock.json

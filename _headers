@@ -1,0 +1,10 @@
+# En-têtes Cloudflare (vercel.json n'est lu que par Vercel) : garder identiques, tools/test.js vérifie.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-/41tYJmoQVrYotFTifUrrG9njIty/EWnj3KjE4tV8SI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob: https://formspree.io; form-action 'self' https://formspree.io; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-Flag: 2/6 FLAG{h34d3rs_t3ll_t4l3s}
+  Strict-Transport-Security: max-age=31536000

@@ -44,15 +44,18 @@ assert(read('js/site.js').includes(rot13(flags[3])), 'flag 4 : ROT13 dans la con
 assert(read('js/site.js').includes(flags[4].split('').reverse().join('')), 'flag 5 : code Konami');
 assert(fs.readFileSync(path.join(root, 'img/gallery/clive-mugshot.jpg')).includes(flags[5]), 'flag 6 : commentaire JPEG du mugshot');
 assert.strictEqual(flags.length, 6);
+// Cloudflare lit _headers, pas vercel.json : mêmes en-têtes des deux côtés.
+for (const { key, value } of JSON.parse(read('vercel.json')).headers[0].headers) assert(read('_headers').includes(`  ${key}: ${value}\n`), `_headers : ${key} différent de vercel.json`);
 // Avatar : le modèle est là et le bundle a été reconstruit depuis src/avatar3d.js.
 assert(fs.existsSync(path.join(root, 'model/avatar.glb')) && read('js/psp3d.js').includes('akAvatar'), 'avatar : modèle ou bundle absent');
-const ignored = read('.vercelignore').split('\n').map((l) => l.trim().replace(/\/$/, '')).filter((l) => l && !l.startsWith('#'));
+// Union des deux listes : rien de ce qui est ignoré ne doit être nécessaire, ni contenir un flag, quel que soit l'hébergeur.
+const ignored = (read('.vercelignore') + '\n' + read('.assetsignore')).split('\n').map((l) => l.trim().replace(/\/$/, '')).filter((l) => l && !l.startsWith('#'));
 const deployed = (dir) => fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((e) => {
   const rel = path.posix.join(dir, e.name);
-  if (ignored.includes(rel) || ['.git', 'node_modules'].includes(rel)) return [];
+  if (ignored.includes(rel) || ignored.some((p) => p.startsWith('*') && rel.endsWith(p.slice(1))) || ['.git', 'node_modules'].includes(rel)) return [];
   return e.isDirectory() ? deployed(rel) : [rel];
 });
-const allowed = { [flags[0]]: ['index.html', 'en/index.html'], [flags[1]]: ['vercel.json'] };
+const allowed = { [flags[0]]: ['index.html', 'en/index.html'], [flags[1]]: ['vercel.json', '_headers'] };
 for (const f of deployed('')) {
   if (!/\.(html|js|css|json|txt|xml|svg)$/.test(f)) continue;
   const text = read(f);
